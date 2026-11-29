@@ -1,0 +1,123 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORT — DO NOT DELETE THIS COMMENT */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORT MUST NEVER BE DELETED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss';
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+  --color-ink: #0f172a;
+  --color-ink-soft: #1e293b;
+  --color-body: #334155;
+  --color-muted: #64748b;
+  --color-brand: #2563eb;
+  --color-brand-strong: #1d4ed8;
+  --color-brand-soft: #eff6ff;
+  --color-amber: #f59e0b;
+  --color-amber-soft: #fde68a;
+  --color-live: #16a34a;
+  /* fixed-dark contrast sections (banners, reviews) — stay dark in both themes */
+  --color-navy: #0f172a;
+
+  /* isometric diagram */
+  --color-d-ui-top: #eff6ff;
+  --color-d-ui-left: #bfdbfe;
+  --color-d-ui-right: #93c5fd;
+  --color-d-ui-panel: #ffffff;
+  --color-d-ui-tint: #dbeafe;
+  --color-d-ui-bar: #cbd5e1;
+  --color-d-shop-top: #ffffff;
+  --color-d-shop-stroke: #94a3b8;
+  --color-d-shop-left: #e2e8f0;
+  --color-d-shop-right: #cbd5e1;
+  --color-d-tile: #f1f5f9;
+  --color-d-api-top: #0f172a;
+  --color-d-api-left: #1e293b;
+  --color-d-api-right: #334155;
+  --color-d-api-row: #1e293b;
+  --color-d-api-row-stroke: #334155;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  --shadow-float: 0 12px 32px -12px rgb(15 23 42 / 0.28);
+}
+
+/* Dark theme: overrides the same tokens, so every utility follows */
+.dark {
+  color-scheme: dark;
+  --color-canvas: #090d16;
+  --color-surface: #111827;
+  --color-line: #1e293b;
+  --color-line-strong: #334155;
+  --color-ink: #f8fafc;
+  --color-ink-soft: #e2e8f0;
+  --color-body: #94a3b8;
+  --color-muted: #7c8ba1;
+  --color-brand-soft: rgb(37 99 235 / 0.16);
+  --color-navy: #162033;
+
+  --color-d-ui-top: #172554;
+  --color-d-ui-left: #1e3a8a;
+  --color-d-ui-right: #1d4ed8;
+  --color-d-ui-panel: #111827;
+  --color-d-ui-tint: #1e3a8a;
+  --color-d-ui-bar: #334155;
+  --color-d-shop-top: #1e293b;
+  --color-d-shop-stroke: #475569;
+  --color-d-shop-left: #0f172a;
+  --color-d-shop-right: #334155;
+  --color-d-tile: #111827;
+  --color-d-api-top: #020617;
+  --color-d-api-left: #0b1220;
+  --color-d-api-right: #1e293b;
+  --color-d-api-row: #0f172a;
+  --color-d-api-row-stroke: #1e293b;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --shadow-float: 0 12px 32px -12px rgb(0 0 0 / 0.7);
+}
+
+/* Applied only for a moment while the theme switches, so normal interactions keep their own timings */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow, outline-color !important;
+  transition-duration: 250ms !important;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Architectural grid used behind the hero and section backgrounds */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  html.theme-switching * {
+    transition-duration: 0ms !important;
+  }
+}
