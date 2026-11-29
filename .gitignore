@@ -15,3 +15,6 @@ dist-ssr
 *.log
 *.tmp
 supabase/.temp
+
+.vercel
+.env*
