@@ -96,13 +96,24 @@ html.theme-switching *::after {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  scroll-padding-bottom: 6rem;
+  overflow-x: clip;
 }
 
 body {
+  overflow-x: clip;
   background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Fast tap response & eliminate 300ms tap delay on mobile viewports */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
 }
 
 /* Architectural grid used behind the hero and section backgrounds */

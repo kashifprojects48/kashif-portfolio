@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 
 import { StackDiagram } from './StackDiagram'
-import { BOOKING_URL, Stars, WHATSAPP_URL, btn, formatPhone, phoneHref, WhatsAppIcon } from './ui'
+import { BOOKING_URL, Stars, WHATSAPP_URL, btn, formatPhone, phoneHref, WhatsAppIcon, scrollToSection } from './ui'
 
 type Props = { available: boolean; rating: string; phone: string; email: string }
 
@@ -57,13 +57,13 @@ export function Hero({ available, rating, phone, email }: Props) {
           </motion.p>
 
           <motion.div {...rise(3)} className="mt-8 flex flex-wrap items-center gap-3">
-            <a href={BOOKING_URL} className={btn.primary}>
+            <a href={BOOKING_URL} onClick={(e) => { e.preventDefault(); scrollToSection('contact') }} className={btn.primary}>
               Book a 20-min Call <ArrowUpRight className="h-4 w-4" />
             </a>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={btn.outline}>
               <WhatsAppIcon className="h-4 w-4 shrink-0" /> Text / WhatsApp Me
             </a>
-            <a href="#work" className={btn.ghost}>
+            <a href="#work" onClick={(e) => { e.preventDefault(); scrollToSection('work') }} className={btn.ghost}>
               View Our Work
             </a>
           </motion.div>

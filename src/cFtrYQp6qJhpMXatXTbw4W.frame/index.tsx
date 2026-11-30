@@ -12,6 +12,7 @@ import { FaqContact } from './components/FaqContact'
 import { Footer } from './components/Footer'
 import { Docks } from './components/Docks'
 import { ThemeToggle } from './components/ThemeToggle'
+import { scrollToSection } from './components/ui'
 
 type Props = Partial<typeof args> & {
   onBookCall?: () => void
@@ -27,16 +28,13 @@ export default function Home(props: Props) {
       type: projectType,
       note: `Interested in a build similar to: ${projectTitle}`,
     })
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+    scrollToSection('contact')
   }
 
   return (
-    // The page scrolls inside this viewport-height shell, so the document itself never grows taller than
-    // the screen and the fixed docks (portalled to <body>) can only ever sit at the bottom of the viewport.
-    <div className="relative h-dvh min-w-0 overflow-y-auto scroll-smooth bg-canvas font-sans text-ink antialiased motion-reduce:scroll-auto">
-
+    <div className="relative min-h-screen min-w-0 bg-canvas font-sans text-ink antialiased">
       <Navbar />
-      <main>
+      <main className="pb-28 md:pb-12">
         <Hero available={available} rating={rating} {...contact} />
         <Metrics rating={rating} />
         <About />

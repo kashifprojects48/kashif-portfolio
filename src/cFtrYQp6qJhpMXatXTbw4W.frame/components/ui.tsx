@@ -148,3 +148,19 @@ export const SECTIONS = [
 ] as const
 
 export const BOOKING_URL = '#contact'
+
+/**
+ * Robust smooth-scrolling helper for mobile and desktop viewports.
+ * Calculates position accounting for header/dock offsets and pushes state cleanly.
+ */
+export function scrollToSection(id: string) {
+  if (typeof document === 'undefined') return
+  const targetId = id.replace(/^#/, '')
+  const el = document.getElementById(targetId)
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (typeof window !== 'undefined' && window.history && window.history.pushState) {
+      window.history.pushState(null, '', `#${targetId}`)
+    }
+  }
+}

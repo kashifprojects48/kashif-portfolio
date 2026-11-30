@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 
-import { Avatar, BOOKING_URL, SECTIONS, WHATSAPP_URL, WhatsAppIcon } from './ui'
+import { Avatar, BOOKING_URL, SECTIONS, WHATSAPP_URL, WhatsAppIcon, scrollToSection } from './ui'
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
@@ -12,7 +12,7 @@ export function Navbar() {
       {/* right padding reserves the corner for the fixed theme toggle */}
       <div className="pr-[100px]">
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 pl-5 pr-2 sm:pl-6">
-        <a href="#home" className="flex min-w-0 items-center gap-3">
+        <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection('home') }} className="flex min-w-0 items-center gap-3">
           <Avatar size={40} />
           <span className="min-w-0 leading-tight">
             <span className="block truncate text-[15px] font-bold tracking-tight text-ink">Kashif Majeed</span>
@@ -25,6 +25,10 @@ export function Navbar() {
             <a
               key={s.id}
               href={`#${s.id}`}
+              onClick={(e) => {
+                e.preventDefault()
+                scrollToSection(s.id)
+              }}
               className="whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium text-body transition-colors duration-150 hover:text-ink"
             >
               {s.label}
@@ -44,6 +48,7 @@ export function Navbar() {
           </a>
           <a
             href={BOOKING_URL}
+            onClick={(e) => { e.preventDefault(); scrollToSection('contact') }}
             className="hidden items-center gap-1 whitespace-nowrap rounded-full bg-brand px-4 py-2 min-[420px]:inline-flex text-sm font-semibold text-white transition-colors duration-150 hover:bg-brand-strong"
           >
             Book a Call <ArrowUpRight className="h-4 w-4" />
@@ -76,7 +81,10 @@ export function Navbar() {
                 <a
                   key={s.id}
                   href={`#${s.id}`}
-                  onClick={() => setOpen(false)}
+                  onClick={() => {
+                    scrollToSection(s.id)
+                    setOpen(false)
+                  }}
                   className="rounded-lg px-3 py-2.5 text-sm font-medium text-body hover:bg-canvas hover:text-ink"
                 >
                   {s.label}

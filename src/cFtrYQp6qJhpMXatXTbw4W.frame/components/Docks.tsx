@@ -9,16 +9,15 @@ import {
   Home,
   Layers,
   Mail,
-  Phone,
   Route,
   Star,
   Users,
 } from 'lucide-react'
 
-import { BOOKING_URL, SECTIONS, WHATSAPP_URL, WhatsAppIcon } from './ui'
+import { BOOKING_URL, SECTIONS, WHATSAPP_URL, WhatsAppIcon, scrollToSection } from './ui'
 
 export function Docks() {
-  const active = useActiveSection()
+  const [active, setActive] = useActiveSection()
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
   if (!mounted) return null
@@ -41,7 +40,12 @@ export function Docks() {
                 href={`#${s.id}`}
                 aria-label={s.label}
                 aria-current={isActive ? 'true' : undefined}
-                className={`group relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-150 sm:h-10 sm:w-10 ${
+                onClick={(e) => {
+                  e.preventDefault()
+                  setActive(s.id)
+                  scrollToSection(s.id)
+                }}
+                className={`group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-150 active:scale-95 [touch-action:manipulation] ${
                   isActive ? 'text-ink' : 'text-muted hover:bg-canvas hover:text-ink'
                 }`}
               >
@@ -50,10 +54,10 @@ export function Docks() {
                   <motion.span
                     layoutId="dock-dot"
                     transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-                    className="absolute bottom-1 h-1 w-1 rounded-full bg-brand"
+                    className="absolute bottom-1 h-1.5 w-1.5 rounded-full bg-brand"
                   />
                 )}
-                <span className="pointer-events-none absolute -top-9 hidden whitespace-nowrap sm:block rounded-md bg-ink px-2 py-1 text-[11px] font-semibold text-canvas opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+                <span className="pointer-events-none absolute -top-9 hidden whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[11px] font-semibold text-canvas opacity-0 transition-opacity duration-150 group-hover:opacity-100 sm:block">
                   {s.label}
                 </span>
               </a>
@@ -64,10 +68,10 @@ export function Docks() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-brand-strong sm:h-10 sm:px-4"
-            aria-label="Call or chat"
+            className="flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-3 text-sm font-semibold text-white transition-all duration-150 active:scale-95 hover:bg-brand-strong [touch-action:manipulation] sm:px-4"
+            aria-label="Call or chat on WhatsApp"
           >
-            <Phone className="h-4 w-4" />
+            <WhatsAppIcon className="h-4 w-4 shrink-0 text-white fill-white" color="#ffffff" />
             <span className="hidden sm:inline">Call / Chat</span>
           </a>
         </div>
@@ -81,7 +85,15 @@ export function Docks() {
         <QuickAction href={WHATSAPP_URL} label="Text / WhatsApp" target="_blank" rel="noopener noreferrer">
           <WhatsAppIcon className="h-[18px] w-[18px] shrink-0" />
         </QuickAction>
-        <QuickAction href="#home" label="Back to top">
+        <QuickAction
+          href="#home"
+          label="Back to top"
+          onClick={(e) => {
+            e.preventDefault()
+            setActive('home')
+            scrollToSection('home')
+          }}
+        >
           <ArrowUp className="h-[18px] w-[18px]" />
         </QuickAction>
       </div>
@@ -96,6 +108,7 @@ function QuickAction({
   primary,
   target,
   rel,
+  onClick,
   children,
 }: {
   href: string
@@ -103,6 +116,7 @@ function QuickAction({
   primary?: boolean
   target?: string
   rel?: string
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void
   children: React.ReactNode
 }) {
   return (
@@ -110,8 +124,9 @@ function QuickAction({
       href={href}
       target={target}
       rel={rel}
+      onClick={onClick}
       aria-label={label}
-      className={`group relative flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-150 ${
+      className={`group relative flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-150 active:scale-95 [touch-action:manipulation] ${
         primary ? 'bg-brand text-white hover:bg-brand-strong' : 'text-ink hover:bg-canvas'
       }`}
     >
@@ -123,7 +138,7 @@ function QuickAction({
   )
 }
 
-function useActiveSection() {
+function useActiveSection(): [string, (id: string) => void] {
   const [active, setActive] = useState<string>('home')
   useEffect(() => {
     const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[]
@@ -134,12 +149,12 @@ function useActiveSection() {
           if (e.isIntersecting) setActive(e.target.id)
         })
       },
-      { rootMargin: '-45% 0px -50% 0px' },
+      { rootMargin: '-20% 0px -60% 0px' },
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
   }, [])
-  return active
+  return [active, setActive]
 }
 
 const ICONS: Record<string, typeof Home> = {

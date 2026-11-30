@@ -104,7 +104,7 @@ export function Work({
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.18 }}
                 onClick={() => setSelected(null)}
-                className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm sm:p-6"
+                className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm sm:p-6"
               >
                 <motion.div
                   role="dialog"
@@ -115,7 +115,7 @@ export function Work({
                   exit={{ opacity: 0, scale: 0.97, y: 10 }}
                   transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
                   onClick={(e) => e.stopPropagation()}
-                  className="relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-line bg-surface p-6 shadow-float sm:p-8"
+                  className="relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-line bg-surface p-6 shadow-float sm:p-8 z-[70]"
                 >
                   <button
                     type="button"

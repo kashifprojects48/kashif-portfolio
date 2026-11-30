@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 
-import { BOOKING_URL, SectionHeading, WHATSAPP_URL, WhatsAppIcon } from './ui'
+import { BOOKING_URL, SectionHeading, WHATSAPP_URL, WhatsAppIcon, scrollToSection } from './ui'
 
 export function Services() {
   return (
@@ -14,7 +14,7 @@ export function Services() {
           />
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-12 grid gap-5 pb-4 sm:grid-cols-2 xl:grid-cols-4">
           {SERVICES.map((s) => (
             <article
               key={s.title}
@@ -46,6 +46,7 @@ export function Services() {
           <div className="flex shrink-0 flex-wrap gap-3">
             <a
               href={BOOKING_URL}
+              onClick={(e) => { e.preventDefault(); scrollToSection('contact') }}
               className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-brand-strong"
             >
               Book a free call <ArrowUpRight className="h-4 w-4" />
