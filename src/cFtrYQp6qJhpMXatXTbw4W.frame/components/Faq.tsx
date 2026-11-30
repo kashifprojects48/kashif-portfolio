@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Plus } from 'lucide-react'
 
-import { Avatar, phoneHref } from './ui'
+import { Avatar, formatPhone, phoneHref } from './ui'
 
 export function Faq({ phone }: { phone: string }) {
   const [open, setOpen] = useState<number | null>(0)
@@ -22,7 +22,7 @@ export function Faq({ phone }: { phone: string }) {
               <p className="mt-1 text-sm leading-relaxed text-body">
                 These are the questions I hear most. If yours isn’t here, text me at{' '}
                 <a href={phoneHref(phone)} className="font-semibold text-ink underline underline-offset-2">
-                  {phone}
+                  {formatPhone(phone)}
                 </a>{' '}
                 — I reply personally.
               </p>

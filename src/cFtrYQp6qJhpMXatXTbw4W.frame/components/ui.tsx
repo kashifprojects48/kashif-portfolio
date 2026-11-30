@@ -1,8 +1,23 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Star } from 'lucide-react'
 
-/** Circular photo placeholder for Kashif — swap the initials for a real portrait `src` later. */
+export const PROFILE_IMAGE_URL =
+  import.meta.env.VITE_PROFILE_IMAGE_URL?.trim() ||
+  'https://bfacpeqsomlnynqtmown.supabase.co/storage/v1/object/public/assets/WhatsApp%20Image%202026-07-17%20at%2012.56.26%20PM.jpeg'
+
+export const INSTAGRAM_URL =
+  import.meta.env.VITE_INSTAGRAM_URL?.trim() ||
+  'https://www.instagram.com/kashif_baloch_19?utm_source=ig_web_button_share_sheet&bqrl=ZDNlZDc0MzIxNw=='
+
+export const LINKEDIN_URL =
+  import.meta.env.VITE_LINKEDIN_URL?.trim() ||
+  'https://www.linkedin.com/in/kashif-backend-540995418'
+
+/** Circular photo component for Kashif */
 export function Avatar({ size = 40, src, ring = true }: { size?: number; src?: string; ring?: boolean }) {
+  const [loadFailed, setLoadFailed] = useState(false)
+  const imageSrc = src || PROFILE_IMAGE_URL
+
   return (
     <span
       className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-navy text-white ${
@@ -10,10 +25,15 @@ export function Avatar({ size = 40, src, ring = true }: { size?: number; src?: s
       }`}
       style={{ width: size, height: size }}
     >
-      {src ? (
-        <img src={src} alt="Kashif Majeed" className="h-full w-full object-cover" />
+      {imageSrc && !loadFailed ? (
+        <img
+          src={imageSrc}
+          alt="Kashif Majeed"
+          className="h-full w-full object-cover"
+          onError={() => setLoadFailed(true)}
+        />
       ) : (
-        <span className="font-bold tracking-tight" style={{ fontSize: size * 0.36 }}>
+        <span className="font-bold tracking-tight text-white" style={{ fontSize: size * 0.36 }}>
           KM
         </span>
       )}
@@ -87,9 +107,20 @@ export const SECTIONS = [
 
 export const BOOKING_URL = '#contact'
 
-const rawWhatsApp = import.meta.env.VITE_WHATSAPP_NUMBER?.replace(/\D/g, '') ?? ''
-export const WHATSAPP_URL = rawWhatsApp ? `https://wa.me/${rawWhatsApp}` : '#contact'
+const rawWhatsApp = (import.meta.env.VITE_WHATSAPP_NUMBER?.trim() || '923286578192').replace(/\D/g, '')
+export const WHATSAPP_URL = rawWhatsApp ? `https://wa.me/${rawWhatsApp}` : 'https://wa.me/923286578192'
+
+export function formatPhone(phone: string): string {
+  if (!phone) return '+92 328 6578192'
+  const digits = phone.replace(/\D/g, '')
+  if (digits.startsWith('92') && digits.length === 12) {
+    return `+92 ${digits.slice(2, 5)} ${digits.slice(5)}`
+  }
+  return phone
+}
 
 export function phoneHref(phone: string): string {
-  return phone.includes('X') ? '#contact' : `tel:${phone}`
+  if (!phone || phone.includes('X')) return '#contact'
+  const cleaned = phone.replace(/[^0-9+]/g, '')
+  return cleaned ? `tel:${cleaned.startsWith('+') ? cleaned : `+${cleaned}`}` : '#contact'
 }

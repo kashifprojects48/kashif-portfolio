@@ -35,6 +35,8 @@ export function Navbar() {
         <div className="flex shrink-0 items-center gap-2">
           <a
             href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-line-strong bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors duration-150 hover:border-ink sm:inline-flex"
           >
             <MessageCircle className="h-4 w-4" />

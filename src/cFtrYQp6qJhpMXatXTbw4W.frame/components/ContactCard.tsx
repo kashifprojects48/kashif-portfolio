@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { addDays, format, isWeekend } from 'date-fns'
 import { AnimatePresence, motion } from 'framer-motion'
-import { AlertCircle, ArrowLeft, ArrowRight, Check, Loader2, Mail, MessageCircle, Phone } from 'lucide-react'
+import { AlertCircle, ArrowLeft, ArrowRight, Check, Instagram, Linkedin, Loader2, Mail, MessageCircle, Phone } from 'lucide-react'
 
 import { supabase, type InquiryPayload } from '../../lib/supabase'
-import { WHATSAPP_URL, phoneHref } from './ui'
+import { WHATSAPP_URL, formatPhone, phoneHref, INSTAGRAM_URL, LINKEDIN_URL } from './ui'
 
 export function ContactCard({
   phone,
@@ -136,10 +136,12 @@ export function ContactCard({
                 className="flex items-center gap-3 rounded-xl bg-brand px-4 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-brand-strong"
               >
                 <Phone className="h-4 w-4" /> Call Now
-                <span className="ml-auto truncate text-xs font-medium text-blue-100">{phone}</span>
+                <span className="ml-auto truncate text-xs font-medium text-blue-100">{formatPhone(phone)}</span>
               </a>
               <a
                 href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-3 rounded-xl border border-white/20 px-4 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:border-white/60"
               >
                 <MessageCircle className="h-4 w-4" /> Text / WhatsApp
@@ -150,6 +152,24 @@ export function ContactCard({
               >
                 <Mail className="h-4 w-4" /> <span className="truncate">{email}</span>
               </a>
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 rounded-xl border border-white/20 px-3 py-2.5 text-xs font-semibold text-white transition-colors duration-150 hover:border-white/60"
+                >
+                  <Linkedin className="h-3.5 w-3.5 text-[#0A66C2]" /> LinkedIn
+                </a>
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 rounded-xl border border-white/20 px-3 py-2.5 text-xs font-semibold text-white transition-colors duration-150 hover:border-white/60"
+                >
+                  <Instagram className="h-3.5 w-3.5 text-[#E4405F]" /> Instagram
+                </a>
+              </div>
             </div>
 
             <ul className="mt-10 space-y-3 border-t border-white/10 pt-8 lg:mt-auto">

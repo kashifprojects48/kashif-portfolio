@@ -55,8 +55,8 @@ export default function Home(props: Props) {
 
 export const args = {
   available: true,
-  phone: import.meta.env.VITE_CONTACT_PHONE?.trim() || '+92-XXX-XXXXXXX',
-  email: import.meta.env.VITE_CONTACT_EMAIL?.trim() || 'hello@kashifmajeed.com',
+  phone: import.meta.env.VITE_CONTACT_PHONE?.trim() || '+923286578192',
+  email: import.meta.env.VITE_CONTACT_EMAIL?.trim() || 'kashifprojects48@gmail.com',
   rating: '4.9',
   showDocks: true,
 }

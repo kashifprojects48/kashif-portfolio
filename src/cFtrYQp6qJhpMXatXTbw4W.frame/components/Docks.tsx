@@ -63,6 +63,8 @@ export function Docks() {
           <span aria-hidden className="mx-1 h-6 w-px shrink-0 bg-line" />
           <a
             href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-brand-strong sm:h-10 sm:px-4"
             aria-label="Call or chat"
           >
@@ -77,7 +79,7 @@ export function Docks() {
         <QuickAction href={BOOKING_URL} label="Book a Call" primary>
           <CalendarDays className="h-[18px] w-[18px]" />
         </QuickAction>
-        <QuickAction href={WHATSAPP_URL} label="Text / WhatsApp">
+        <QuickAction href={WHATSAPP_URL} label="Text / WhatsApp" target="_blank" rel="noopener noreferrer">
           <MessageCircle className="h-[18px] w-[18px]" />
         </QuickAction>
         <QuickAction href="#home" label="Back to top">
@@ -93,16 +95,22 @@ function QuickAction({
   href,
   label,
   primary,
+  target,
+  rel,
   children,
 }: {
   href: string
   label: string
   primary?: boolean
+  target?: string
+  rel?: string
   children: React.ReactNode
 }) {
   return (
     <a
       href={href}
+      target={target}
+      rel={rel}
       aria-label={label}
       className={`group relative flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-150 ${
         primary ? 'bg-brand text-white hover:bg-brand-strong' : 'text-ink hover:bg-canvas'

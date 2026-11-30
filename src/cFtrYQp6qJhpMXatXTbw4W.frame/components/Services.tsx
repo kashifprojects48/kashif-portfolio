@@ -52,6 +52,8 @@ export function Services() {
             </a>
             <a
               href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:border-white"
             >
               <MessageCircle className="h-4 w-4" /> Send a text

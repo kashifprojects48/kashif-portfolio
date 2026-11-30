@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, MessageCircle } from 'lucide-react'
 
 import { StackDiagram } from './StackDiagram'
-import { BOOKING_URL, Stars, WHATSAPP_URL, btn, phoneHref } from './ui'
+import { BOOKING_URL, Stars, WHATSAPP_URL, btn, formatPhone, phoneHref } from './ui'
 
 type Props = { available: boolean; rating: string; phone: string; email: string }
 
@@ -60,7 +60,7 @@ export function Hero({ available, rating, phone, email }: Props) {
             <a href={BOOKING_URL} className={btn.primary}>
               Book a 20-min Call <ArrowUpRight className="h-4 w-4" />
             </a>
-            <a href={WHATSAPP_URL} className={btn.outline}>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={btn.outline}>
               <MessageCircle className="h-4 w-4" /> Text / WhatsApp Me
             </a>
             <a href="#work" className={btn.ghost}>
@@ -72,7 +72,7 @@ export function Hero({ available, rating, phone, email }: Props) {
             <p className="text-sm text-body">
               Prefer direct contact? Call or text{' '}
               <a href={phoneHref(phone)} className="font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
-                {phone}
+                {formatPhone(phone)}
               </a>{' '}
               or email{' '}
               <a href={`mailto:${email}`} className="font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
