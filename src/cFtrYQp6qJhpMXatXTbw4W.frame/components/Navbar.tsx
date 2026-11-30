@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Menu, MessageCircle, X } from 'lucide-react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 
-import { Avatar, BOOKING_URL, SECTIONS, WHATSAPP_URL } from './ui'
+import { Avatar, BOOKING_URL, SECTIONS, WHATSAPP_URL, WhatsAppIcon } from './ui'
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
@@ -39,7 +39,7 @@ export function Navbar() {
             rel="noopener noreferrer"
             className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-line-strong bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors duration-150 hover:border-ink sm:inline-flex"
           >
-            <MessageCircle className="h-4 w-4" />
+            <WhatsAppIcon className="h-4 w-4 shrink-0" />
             Text / WhatsApp
           </a>
           <a

@@ -1,6 +1,6 @@
 import { Instagram, Linkedin } from 'lucide-react'
 
-import { Avatar, formatPhone, phoneHref, INSTAGRAM_URL, LINKEDIN_URL } from './ui'
+import { Avatar, formatPhone, phoneHref, INSTAGRAM_URL, LINKEDIN_URL, WHATSAPP_URL, WhatsAppIcon } from './ui'
 
 export function Footer({ phone, email }: { phone: string; email: string }) {
   return (
@@ -19,6 +19,16 @@ export function Footer({ phone, email }: { phone: string; email: string }) {
           </a>
           <a href={phoneHref(phone)} className="hover:text-ink">
             {formatPhone(phone)}
+          </a>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-medium text-body transition-colors duration-150 hover:text-ink"
+            aria-label="WhatsApp"
+          >
+            <WhatsAppIcon className="h-4 w-4 shrink-0" />
+            <span>{formatPhone(phone)}</span>
           </a>
           <a
             href={LINKEDIN_URL}

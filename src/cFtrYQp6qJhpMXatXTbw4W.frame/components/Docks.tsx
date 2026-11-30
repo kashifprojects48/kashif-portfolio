@@ -9,14 +9,13 @@ import {
   Home,
   Layers,
   Mail,
-  MessageCircle,
   Phone,
   Route,
   Star,
   Users,
 } from 'lucide-react'
 
-import { BOOKING_URL, SECTIONS, WHATSAPP_URL } from './ui'
+import { BOOKING_URL, SECTIONS, WHATSAPP_URL, WhatsAppIcon } from './ui'
 
 export function Docks() {
   const active = useActiveSection()
@@ -80,7 +79,7 @@ export function Docks() {
           <CalendarDays className="h-[18px] w-[18px]" />
         </QuickAction>
         <QuickAction href={WHATSAPP_URL} label="Text / WhatsApp" target="_blank" rel="noopener noreferrer">
-          <MessageCircle className="h-[18px] w-[18px]" />
+          <WhatsAppIcon className="h-[18px] w-[18px] shrink-0" />
         </QuickAction>
         <QuickAction href="#home" label="Back to top">
           <ArrowUp className="h-[18px] w-[18px]" />

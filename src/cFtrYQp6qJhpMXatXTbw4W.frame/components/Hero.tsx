@@ -1,8 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, MessageCircle } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
 import { StackDiagram } from './StackDiagram'
-import { BOOKING_URL, Stars, WHATSAPP_URL, btn, formatPhone, phoneHref } from './ui'
+import { BOOKING_URL, Stars, WHATSAPP_URL, btn, formatPhone, phoneHref, WhatsAppIcon } from './ui'
 
 type Props = { available: boolean; rating: string; phone: string; email: string }
 
@@ -61,7 +61,7 @@ export function Hero({ available, rating, phone, email }: Props) {
               Book a 20-min Call <ArrowUpRight className="h-4 w-4" />
             </a>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={btn.outline}>
-              <MessageCircle className="h-4 w-4" /> Text / WhatsApp Me
+              <WhatsAppIcon className="h-4 w-4 shrink-0" /> Text / WhatsApp Me
             </a>
             <a href="#work" className={btn.ghost}>
               View Our Work

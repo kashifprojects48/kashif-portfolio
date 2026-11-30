@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Plus } from 'lucide-react'
 
-import { Avatar, formatPhone, phoneHref } from './ui'
+import { Avatar, formatPhone, WHATSAPP_URL, WhatsAppIcon } from './ui'
 
 export function Faq({ phone }: { phone: string }) {
   const [open, setOpen] = useState<number | null>(0)
@@ -21,8 +21,14 @@ export function Faq({ phone }: { phone: string }) {
               <p className="text-sm font-bold text-ink">Hi, I’m Kashif.</p>
               <p className="mt-1 text-sm leading-relaxed text-body">
                 These are the questions I hear most. If yours isn’t here, text me at{' '}
-                <a href={phoneHref(phone)} className="font-semibold text-ink underline underline-offset-2">
-                  {formatPhone(phone)}
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-semibold text-ink underline underline-offset-2 transition-colors hover:text-brand"
+                >
+                  <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                  <span>{formatPhone(phone)}</span>
                 </a>{' '}
                 — I reply personally.
               </p>

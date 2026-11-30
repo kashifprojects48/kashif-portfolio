@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { addDays, format, isWeekend } from 'date-fns'
 import { AnimatePresence, motion } from 'framer-motion'
-import { AlertCircle, ArrowLeft, ArrowRight, Check, Instagram, Linkedin, Loader2, Mail, MessageCircle, Phone } from 'lucide-react'
+import { AlertCircle, ArrowLeft, ArrowRight, Check, Instagram, Linkedin, Loader2, Mail, Phone } from 'lucide-react'
 
 import { supabase, type InquiryPayload } from '../../lib/supabase'
-import { WHATSAPP_URL, formatPhone, phoneHref, INSTAGRAM_URL, LINKEDIN_URL } from './ui'
+import { WHATSAPP_URL, formatPhone, phoneHref, INSTAGRAM_URL, LINKEDIN_URL, WhatsAppIcon } from './ui'
 
 export function ContactCard({
   phone,
@@ -144,7 +144,7 @@ export function ContactCard({
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 rounded-xl border border-white/20 px-4 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:border-white/60"
               >
-                <MessageCircle className="h-4 w-4" /> Text / WhatsApp
+                <WhatsAppIcon className="h-4 w-4 shrink-0" /> Text / WhatsApp
               </a>
               <a
                 href={`mailto:${email}`}

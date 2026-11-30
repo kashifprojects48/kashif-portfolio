@@ -1,6 +1,6 @@
-import { ArrowUpRight, MessageCircle } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
-import { BOOKING_URL, SectionHeading, WHATSAPP_URL } from './ui'
+import { BOOKING_URL, SectionHeading, WHATSAPP_URL, WhatsAppIcon } from './ui'
 
 export function Services() {
   return (
@@ -56,7 +56,7 @@ export function Services() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:border-white"
             >
-              <MessageCircle className="h-4 w-4" /> Send a text
+              <WhatsAppIcon className="h-4 w-4 shrink-0" /> Send a text
             </a>
           </div>
         </div>
